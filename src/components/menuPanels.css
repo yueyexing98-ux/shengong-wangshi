@@ -1,0 +1,175 @@
+.app[data-screen="menu"] .modal,
+.modal.settings-modal {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.app[data-screen="menu"] .modal-head,
+.settings-modal .modal-head {
+  background: transparent;
+  align-items: center;
+}
+
+.app[data-screen="menu"] .modal-title,
+.settings-modal .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app[data-screen="menu"] .modal-title::before,
+.settings-modal .modal-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  outline: 1px solid var(--line);
+  outline-offset: 3px;
+  background: transparent;
+  margin-left: 4px;
+}
+
+.app[data-screen="menu"] .help {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 18px 26px;
+}
+
+.app[data-screen="menu"] .help section {
+  border-left: 2px solid var(--line);
+  padding-left: 16px;
+}
+
+.app[data-screen="menu"] .help h3,
+.app[data-screen="menu"] .ending-group h3 {
+  font: 19px var(--kai);
+  color: var(--rubric);
+  margin: 0 0 10px;
+}
+
+.app[data-screen="menu"] .help :is(li,p),
+.app[data-screen="menu"] .ending-card p {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.85;
+}
+
+.app[data-screen="menu"] .ending-grid { gap: 10px; }
+.app[data-screen="menu"] .ending-card { padding: 14px; }
+.app[data-screen="menu"] .ending-card b { font-size: 18px; }
+.app[data-screen="menu"] .ending-gallery-foot span { font-size: 14px; }
+
+.modal.settings-modal {
+  height: min(752px, 92dvh);
+  width: min(820px, 100%);
+}
+
+.settings-modal .modal-body {
+  display: flex;
+  padding: 0;
+  overflow: hidden;
+}
+
+.settings {
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+}
+
+.settings-nav {
+  display: grid;
+  padding: 0 22px;
+  background: transparent;
+}
+
+.settings-nav button {
+  padding: 14px 0;
+  color: var(--ink);
+  border: 0;
+  background: none;
+  font: 17px var(--kai);
+  letter-spacing: .08em;
+  border-bottom: 2px solid transparent;
+}
+
+.settings-nav button[aria-pressed="true"],
+.settings-nav button:hover {
+  color: var(--rubric);
+  background: var(--tint);
+  border-bottom-color: var(--line);
+}
+
+.settings > section:not([hidden]) {
+  padding: 20px 26px 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.settings > section > * { flex: none; }
+.settings-modal :is(.field, .toggle, .text-btn, .settings-hint, .field > span) { font-size: 13px; }
+.settings-modal .settings-footer { flex-wrap: wrap; }
+.settings-footer > div { flex-wrap: wrap; }
+.app .settings-modal .settings-footer .save-settings{color:var(--jade);border:1px solid currentColor;border-radius:3px;white-space:nowrap}
+.app .settings-modal .settings-footer .save-failed{color:var(--rubric)}
+.settings-modal .field :is(input,select) { min-width: 0; }
+.settings-modal .preset-mode-switch button { font-size: 15px; }
+.settings .story-options fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.story-switch,
+.story-range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.story-switch b { font: 20px var(--kai); color: var(--ink); }
+.story-switch input {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 3px;
+  margin: 0;
+  cursor: pointer;
+  background: var(--well);
+}
+
+.story-switch input::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--well);
+  border-radius: 50%;
+  transition: transform .16s;
+}
+
+.story-switch input:checked { background: var(--tint); border-color: var(--line); }
+.story-switch input:checked::before { transform: translateX(18px); background: var(--tint); }
+.story-options input:disabled { cursor: not-allowed; opacity: .45; }
+.story-options p { margin: 8px 0; color: var(--text-dim); font-size: 14px; }
+.story-range { font-size: 14px; color: var(--gold-pale); }
+.story-range input { min-width: 40px; flex: 1; accent-color: var(--cinnabar); }
+
+@media (max-width: 700px) {
+  .app[data-screen="menu"] .help { grid-template-columns: 1fr; }
+  .modal.settings-modal { width: 100%; height: 100dvh; max-height: 100dvh; }
+  .settings-nav { padding: 0 6px; }
+  .settings-nav button { font-size: clamp(12px, 3.6vw, 16px); letter-spacing: 0; }
+  .settings > section:not([hidden]) { padding: 14px; }
+  .settings .story-options fieldset { padding: 14px; }
+  .settings-modal .settings-footer .text-btn { font-size: 12px; }
+  .settings-modal .field :is(input,select) { font-size: 16px; }
+}

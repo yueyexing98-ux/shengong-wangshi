@@ -1,0 +1,70 @@
+.modal.ending-gallery {
+  width: min(880px, 94vw);
+}
+
+.ending-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ending-group h3 {
+  margin: 0 0 7px;
+  font-family: var(--kai);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+
+.ending-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.ending-card {
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  background: transparent;
+}
+
+.ending-card b {
+  display: block;
+  font-family: var(--kai);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--gold-pale);
+}
+
+.ending-card p {
+  margin: 2px 0 0;
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* 窄屏在逗号后换行，保留整句。 */
+.ending-card p span {
+  display: inline-block;
+}
+
+.ending-gallery-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ending-gallery-foot span {
+  flex: 1;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .ending-grid {
+    grid-template-columns: 1fr;
+  }
+}

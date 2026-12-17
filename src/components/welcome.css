@@ -1,0 +1,72 @@
+.welcome-guide{
+  --gutter:clamp(16px,5vw,36px);
+  margin:auto;padding:0;width:min(570px,calc(100vw - 28px));
+  max-width:none;max-height:min(90dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px));
+  overflow:hidden;border:1px solid var(--old-gold);border-radius:2px;
+  background:var(--leaf);background-color:var(--paper);color:var(--ink);box-shadow:var(--bound-edge),var(--shadow);
+  font-family:var(--serif)
+}
+.welcome-guide[open]{display:flex;flex-direction:column}
+.welcome-guide::backdrop{background:#190f09a6}
+.welcome-guide header{
+  position:relative;isolation:isolate;padding:23px 45px 18px;border-bottom:3px double var(--line);flex:none
+}
+.welcome-guide header::before{
+  content:'';position:absolute;inset:5px 5px 0;background:var(--wash) center bottom/100% auto no-repeat;
+  opacity:.55;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,#000,transparent 45% 55%,#000)
+}
+.welcome-guide h2{
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  margin:0;color:var(--rubric);font:26px/1.4 var(--kai);letter-spacing:.14em;white-space:nowrap;outline:0
+}
+.welcome-guide h2::before,.welcome-guide h2::after{
+  content:'';width:min(16%,47px);height:20px;background:var(--cloud) center/contain no-repeat
+}
+.welcome-guide h2::after{transform:scaleX(-1)}
+.app[data-theme=sandalwood] .welcome-guide h2::before,.app[data-theme=sandalwood] .welcome-guide h2::after{filter:brightness(1.8)}
+.welcome-guide button,.guide-return{border:0;background:transparent;color:var(--rubric);min-height:44px;padding:0}
+.welcome-guide .welcome-close{position:absolute;right:5px;top:5px;width:44px;font-size:18px}
+.welcome-reading{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;padding:4px var(--gutter) 8px}
+.welcome-reading:focus-visible{outline:1px solid var(--line);outline-offset:-6px}
+.welcome-reading section{display:flex;gap:14px;padding:15px 0}
+.welcome-reading section+section{border-top:1px solid var(--line-soft)}
+.welcome-reading .play-icon{width:25px;height:25px;color:var(--cinnabar);margin-top:1px}
+.welcome-reading h3{margin:0 0 3px;color:var(--rubric);font:600 18px/1.5 var(--kai);letter-spacing:.04em}
+.welcome-reading p{margin:0;font-size:16px;line-height:1.78}
+.welcome-guide footer{
+  flex:none;display:flex;align-items:center;gap:18px;
+  padding:12px var(--gutter) 15px;background:var(--vellum);border-top:3px double var(--line)
+}
+.welcome-guide label{margin-right:auto;display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px}
+.welcome-guide input{appearance:none;margin:0;width:18px;height:18px;background:var(--well);border:1px solid var(--gold);display:grid;place-items:center}
+.welcome-guide input:checked{background:var(--ink-pad)}
+.welcome-guide input:checked::before{content:'';border:solid #fff4db;border-width:0 2px 2px 0;width:5px;height:10px;transform:translateY(-1px) rotate(45deg)}
+.welcome-guide .welcome-done{
+  color:#fff8df;background:var(--ink-pad);padding:0 22px;
+  font:18px var(--kai);letter-spacing:.08em;border:1px solid #773323;
+  box-shadow:inset 0 0 0 2px #78291a,inset 0 0 0 3px #edce9499
+}
+.welcome-guide .welcome-done:hover{filter:brightness(1.1)}
+.welcome-more:hover,.guide-return:hover{text-decoration:underline;text-underline-offset:4px}
+.welcome-guide small{color:var(--rubric);padding:5px var(--gutter)}
+.guide-return{float:right;margin-top:-7px;padding:0 5px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:530px),(max-height:690px){
+  .welcome-guide header{padding:15px 43px 12px}
+  .welcome-guide h2{font-size:23px;gap:8px}
+  .welcome-reading section{gap:9px;padding:11px 0}
+  .welcome-reading .play-icon{width:21px;height:21px}
+  .welcome-reading h3{font-size:17px}
+  .welcome-reading p{font-size:15px;line-height:1.72}
+  .welcome-guide footer{padding:8px var(--gutter) 10px;gap:13px}
+  .welcome-guide .welcome-done{font-size:16px;padding:0 15px}
+}
+@media(max-width:360px){
+  .welcome-guide footer{gap:9px;padding-inline:13px;font-size:14px}
+  .welcome-guide .welcome-done{padding:0 10px}
+}
+@media(max-height:490px){
+  .welcome-guide{max-height:calc(100dvh - 16px)}
+  .welcome-guide header{padding-block:8px}
+  .welcome-guide .welcome-close{top:2px}
+  .welcome-guide footer{padding-block:4px 6px}
+}

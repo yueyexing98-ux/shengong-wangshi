@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="KaiTi, STKaiti, 'Noto Serif SC', 'Songti SC', SimSun, serif">
+  <defs>
+    <linearGradient id="paper2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7eeda"/>
+      <stop offset="0.6" stop-color="#f0e2c6"/>
+      <stop offset="1" stop-color="#e8d6b4"/>
+    </linearGradient>
+    <pattern id="grain2" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.5" fill="#8a6a3d" opacity="0.12"/>
+      <circle cx="5" cy="5" r="0.35" fill="#8a6a3d" opacity="0.08"/>
+    </pattern>
+    <linearGradient id="mount" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc3a5"/>
+      <stop offset="1" stop-color="#e3d7ba"/>
+    </linearGradient>
+    <style>
+      .frame { fill: none; stroke: #b08a58; }
+      .route { fill: none; stroke: #b09666; stroke-width: 2; stroke-dasharray: 7 6; }
+      .route-main { fill: none; stroke: #9c7a4a; stroke-width: 3; stroke-dasharray: 10 5; }
+      .river { fill: none; stroke: #8fa6a3; stroke-width: 7; opacity: 0.55; }
+      .node rect { fill: #fbf3e2; stroke: #8d1f28; stroke-width: 1.8; }
+      .node text { fill: #2b211a; font-size: 20px; text-anchor: middle; dominant-baseline: middle; letter-spacing: 1px; }
+      .node.small text { font-size: 17px; }
+      .node.locked rect { fill: #e5d9c1; stroke: #8b795e; stroke-dasharray: 4 3; }
+      .node.locked text { fill: #7b6952; }
+      .node.capital rect { fill: #8d1f28; stroke: #5e1118; }
+      .node.capital text { fill: #f8e7c8; }
+      .sub { fill: #8a7350; font-size: 13px; text-anchor: middle; letter-spacing: 1px; }
+      .legend { fill: #4a3a2c; font-size: 15px; }
+      .title { fill: #3a2a1e; font-size: 38px; letter-spacing: 6px; }
+      .subtitle { fill: #8a7350; font-size: 15px; letter-spacing: 3px; }
+      .compass { fill: #8a7350; font-size: 16px; text-anchor: middle; }
+      .terrain-label { fill: #8a7350; font-size: 15px; letter-spacing: 4px; opacity: 0.8; }
+      .fog { fill: #e9ddc4; opacity: 0.45; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#paper2)"/>
+  <rect width="1400" height="900" fill="url(#grain2)"/>
+  <rect class="frame" x="34" y="24" width="1332" height="852" stroke-width="2"/>
+  <rect class="frame" x="46" y="36" width="1308" height="828" stroke-width="0.8"/>
+
+  <text class="title" x="96" y="106">京畿 · 宫外舆图</text>
+  <text class="subtitle" x="98" y="134">承曜七年 · 出宫需恩准 / 省亲 / 随驾</text>
+
+  <!-- 山水 -->
+  <path d="M120 470 L190 360 L255 430 L320 330 L390 420 L460 380 L520 470 L470 560 L360 590 L250 560 Z" fill="url(#mount)" opacity="0.55"/>
+  <path d="M110 610 L180 540 L250 610 L320 560 L390 640 L330 720 L220 730 L150 690 Z" fill="#d8ccb0" opacity="0.45"/>
+  <path d="M840 110 L920 60 L990 120 L1060 80 L1140 140 L1100 220 L980 230 L900 190 Z" fill="#d5c9ab" opacity="0.4"/>
+  <path class="river" d="M840 0 C860 120 820 210 870 300 C920 390 980 430 1040 470 C1100 510 1160 520 1220 540"/>
+  <path class="river" d="M1220 540 C1260 560 1300 600 1340 640" opacity="0.35"/>
+  <text class="terrain-label" x="150" y="760">西 山</text>
+  <text class="terrain-label" x="980" y="90">塞 外</text>
+  <text class="terrain-label" x="120" y="300">五 台</text>
+  <text class="terrain-label" x="1180" y="300">关 外</text>
+
+  <!-- 镜京墙 -->
+  <path d="M560 330 L880 330 L900 600 L700 690 L540 600 Z" fill="rgba(141,31,40,.03)" stroke="#a98a55" stroke-width="2" stroke-dasharray="8 5"/>
+  <text class="terrain-label" x="560" y="318">京 城</text>
+
+  <!-- 路线 -->
+  <path class="route-main" d="M700 450 L700 500"/>
+  <path class="route" d="M700 540 L600 580 L650 650 L700 770"/>
+  <path class="route" d="M700 540 L805 575 L860 520"/>
+  <path class="route" d="M700 430 L585 385 L500 350 L380 470 L300 420"/>
+  <path class="route" d="M380 470 L350 650"/>
+  <path class="route" d="M700 430 L860 380 L980 470 L1130 530"/>
+  <path class="route" d="M700 430 L760 225 L900 145"/>
+  <path class="route" d="M760 225 L1150 190"/>
+  <path class="route" d="M700 430 L540 110"/>
+  <path class="route" d="M210 240 L380 470" stroke-dasharray="3 7"/>
+  <path class="route" d="M650 650 L700 770" stroke-dasharray="4 6"/>
+
+  <!-- 镜京 -->
+  <g class="node capital"><rect x="630" y="408" width="140" height="46" rx="8"/><text x="700" y="432">昭明城</text></g>
+  <g class="node"><rect x="644" y="500" width="112" height="40" rx="7"/><text x="700" y="521">启明门</text></g>
+  <g class="node small"><rect x="540" y="558" width="120" height="38" rx="7"/><text x="600" y="578">春灯巷</text></g>
+  <g class="node small"><rect x="748" y="553" width="120" height="38" rx="7"/><text x="808" y="573">砚市坊</text></g>
+  <g class="node small"><rect x="590" y="630" width="120" height="38" rx="7"/><text x="650" y="650">南戏台</text></g>
+  <g class="node small"><rect x="800" y="358" width="120" height="38" rx="7"/><text x="860" y="378">崇文馆</text></g>
+  <g class="node small"><rect x="525" y="364" width="120" height="38" rx="7"/><text x="585" y="384">镜湖</text></g>
+
+  <!-- 京郊 / 外埠 -->
+  <g class="node locked small"><rect x="440" y="330" width="120" height="38" rx="7"/><text x="500" y="350">温泉行宫</text></g>
+  <g class="node locked small"><rect x="320" y="450" width="120" height="38" rx="7"/><text x="380" y="470">眠山</text></g>
+  <g class="node locked small"><rect x="240" y="400" width="120" height="38" rx="7"/><text x="300" y="420">丹枫岭</text></g>
+  <g class="node locked small"><rect x="290" y="630" width="120" height="38" rx="7"/><text x="350" y="650">照水寺</text></g>
+  <g class="node locked small"><rect x="150" y="220" width="120" height="38" rx="7"/><text x="210" y="240">莲台山</text></g>
+  <g class="node locked small"><rect x="920" y="450" width="120" height="38" rx="7"/><text x="980" y="470">雁渡码头</text></g>
+  <g class="node locked small"><rect x="1070" y="510" width="120" height="38" rx="7"/><text x="1130" y="530">望潮港</text></g>
+  <g class="node locked small"><rect x="700" y="205" width="120" height="38" rx="7"/><text x="760" y="225">避暑别苑</text></g>
+  <g class="node locked small"><rect x="840" y="125" width="120" height="38" rx="7"/><text x="900" y="145">白鹿围场</text></g>
+  <g class="node locked small"><rect x="1090" y="170" width="120" height="38" rx="7"/><text x="1150" y="190">西陵</text></g>
+  <g class="node locked small"><rect x="480" y="90" width="120" height="38" rx="7"/><text x="540" y="110">风原</text></g>
+  <g class="node locked"><rect x="640" y="755" width="120" height="42" rx="7"/><text x="700" y="777">澧南</text></g>
+  <text class="sub" x="700" y="812">云津 · 织州 · 月浦</text>
+
+  <!-- 图例 -->
+  <g class="legend">
+    <text x="96" y="806">图例</text>
+    <rect x="146" y="794" width="26" height="14" rx="3" fill="#8d1f28"/>
+    <text x="182" y="807">已至</text>
+    <rect x="248" y="794" width="26" height="14" rx="3" fill="#fbf3e2" stroke="#8d1f28"/>
+    <text x="284" y="807">可去</text>
+    <rect x="350" y="794" width="26" height="14" rx="3" fill="#e5d9c1" stroke="#8b795e" stroke-dasharray="3 2"/>
+    <text x="386" y="807">未至 / 需恩准</text>
+    <text x="96" y="838" fill="#8a7350">出宫三种由头：恩准省亲、随驾巡幸、私奔（终局）。灰色地点只闻其名，未得其路。</text>
+  </g>
+
+  <g transform="translate(1246,150)">
+    <circle r="34" fill="none" stroke="#b08a58" stroke-width="1.5"/>
+    <path d="M0 -24 L7 8 L0 3 L-7 8 Z" fill="#8d1f28"/>
+    <text class="compass" y="-44">北</text>
+  </g>
+
+  <g transform="translate(1235,800) rotate(-4)">
+    <rect x="-46" y="-34" width="92" height="68" rx="5" fill="#8d1f28"/>
+    <rect x="-40" y="-28" width="80" height="56" rx="3" fill="none" stroke="#f1d9ae" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" fill="#f8e7c8" font-size="26">深宫</text>
+  </g>
+</svg>

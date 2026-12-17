@@ -1,0 +1,284 @@
+/* 外观只作用于界面。样张固定使用各自的材质，独立于正在使用的主题。 */
+@media(max-width:490px){
+  .app .modal .settings-nav{display:flex;flex-wrap:wrap}
+  .app .modal.settings-modal .settings-nav button{font-size:15px;padding-block:5px;min-height:40px;flex:1 1 20%}
+  .app .modal.settings-modal .settings-nav button:nth-child(n+6){flex-basis:25%}
+}
+@media(min-width:701px) and (max-width:870px){
+  .app .modal .settings-nav{padding-inline:5px;gap:2px}
+  .app .modal .settings-nav button{font-size:15px;letter-spacing:0}
+}
+.appearance .font-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:28rem}
+.app .settings-modal .appearance .font-choices button{min-height:42px;padding-inline:4px;transition:none}
+@media (max-width:700px){
+  .settings-modal .settings > section.appearance{gap:10px}
+  .appearance .theme-choices{gap:8px}
+  .appearance p{font-size:14px}
+}
+.appearance h3{font:24px/1.4 var(--kai);letter-spacing:.1em;color:var(--rubric);margin:0}
+.appearance p{color:var(--text-dim);line-height:1.8;margin:0}
+.theme-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.theme-choices button{
+  text-align:left;min-width:0;background:var(--well);border:1px solid var(--line);
+  display:grid;gap:3px;padding:10px;align-content:start;transition:background-color .2s
+}
+.theme-choices button:hover{background:var(--tint)}
+.theme-choices button[aria-pressed=true]{outline:1px solid var(--cinnabar);outline-offset:-1px;box-shadow:var(--bound-edge)}
+.theme-choices button:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
+.theme-print{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+  padding:15px 0 48px;min-height:clamp(146px,26vh,270px);position:relative;
+  overflow:hidden;isolation:isolate;text-align:center;color:#402d20;
+  background:linear-gradient(105deg,#e5d3b3aa,#f9f0df95,#fff2dc69),var(--grain) center/400px;
+  border:4px double #977042;box-shadow:inset 0 0 25px #7d522330
+}
+.theme-print::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--wash) bottom/100% auto no-repeat;mix-blend-mode:multiply;opacity:.85
+}
+.theme-print strong{display:inline-flex;align-items:center;gap:8px;font:34px/1.3 var(--kai);letter-spacing:.15em}
+.theme-print strong::after{content:'印';background:var(--ink-pad);font:15px/1.3 var(--kai);letter-spacing:0;padding:1px 3px;color:#ffeed1;transform:rotate(-6deg)}
+.theme-print span{font:16px/1.75 var(--serif);letter-spacing:.06em}
+.theme-name{display:flex;align-items:center;gap:7px;font:20px/1.5 var(--kai);margin:6px 4px 0}
+.theme-name small{font:14px/1.3 var(--kai);color:var(--cinnabar);border:1px solid currentColor;padding:2px 5px;margin-left:auto;border-radius:2px}
+.theme-note{font-size:14px;color:var(--muted);margin-inline:4px}
+@media(max-width:620px){
+  .theme-choices{grid-template-columns:1fr}
+  .theme-print{min-height:106px;padding:10px 0 25px;gap:0}
+  .theme-print strong{font-size:25px}
+  .theme-print span{font-size:15px}
+  .theme-name{font-size:18px;margin-top:3px}
+  .theme-note{font-size:13px}
+  .theme-choices button{padding:7px}
+}
+@media(max-width:620px){
+  .theme-choices button{grid-template-columns:36% auto;align-items:center;column-gap:10px;row-gap:0}
+  .theme-print{grid-row:span 2;min-height:clamp(82px,12vh,116px);padding:0}
+  .theme-print strong{font-size:21px;gap:2px}
+  .theme-print span{display:none}
+  .theme-note,.theme-name{margin:0}
+  .theme-name{font-size:16px;flex-wrap:wrap}
+  .theme-name small{font-size:12px;padding:1px}
+}
+
+/* 沉檀 · 磨漆木、茶褐纸、古铜描金、青绢。发光字色和实际涂底的漆色分开设置。 */
+.app[data-theme=sandalwood], [data-swatch=sandalwood] .theme-print{
+  --night-paper:linear-gradient(105deg,#1d1613f6,#281f1bea 23%,#251d19ed 78%,#1d1511f5),var(--grain) center/436px;
+  --fillet:url('./assets/study/gilt.svg')
+}
+[data-swatch=sandalwood] .theme-print{background:var(--night-paper);color:#f6e5c2;border-color:#b99760}
+[data-swatch=sandalwood] .theme-print strong{color:#f6ce8a}
+[data-swatch=sandalwood] .theme-print::before{mix-blend-mode:screen;opacity:.26;filter:sepia(.68)}
+[data-swatch=sandalwood] .theme-print::after{content:'';position:absolute;inset:4px;background:var(--fillet) left top/24% auto no-repeat;opacity:.84}
+.app[data-theme=sandalwood]{
+  color-scheme:dark;scrollbar-color:#99774f #1d161280;
+  --ink:#f3e5ca;--ink-deep:#170f0d;--ink-soft:#ddc8a9;--paper:#30261f;--paper-deep:#211a17;--paper-edge:#967044;
+  --cinnabar:#f1a185;--cinnabar-bright:#ffbb94;--jade:#a2d3bd;--old-gold:#aa8550;--silk-base:#3b2a20;
+  --text:var(--ink);--text-dim:#e6d5b9;--muted:#d9c6a8;--rubric:#efc78b;--gold:#e2bc80;--gold-dim:#dfc399;--gold-pale:#efddbe;
+  --line:#daaf6f70;--line-soft:#e3c18639;--tint:#daae681c;--well:#130d0c39;--shadow:0 14px 40px #070606ab,0 1px 4px #09070691;
+  --leaf:var(--night-paper);
+  --vellum:linear-gradient(110deg,#241811f1,#3d2b1edf 36%,#291c15ea),var(--cloth) center/248px;
+  --old-leaf:linear-gradient(110deg,#130e0cf4,#1c1714ed 31%,#15110eef),var(--grain) center/368px;
+  --desk:radial-gradient(ellipse at 26% 5%,#4d33251f,transparent 60%),linear-gradient(#130d0bbf,#0e0b0ad9),var(--timber) center/460px;
+  --ink-pad:linear-gradient(110deg,#6a2921b8,#8a382ab5 44%,#61251ed1),url('./assets/study/rouge.webp') center/286px;
+  --bound-edge:inset 0 0 0 3px #211813ba,inset 0 0 0 4px var(--line),inset 0 0 35px #100b0952;
+  --pine:#284e43;--pine-leaf:linear-gradient(130deg,#152421f6,#1d322bfa 72%,#12201cf6),var(--grain) center/355px;
+  --red:#873d32;--gilt:linear-gradient(165deg,#ffedbb,#d7a968 44%,#f8dca4 65%,#c79453);
+  color:var(--ink);background:var(--desk)
+}
+.app[data-theme=sandalwood] ::selection{background:#805036;color:#fff3d7}
+.app[data-theme=sandalwood] :is(.modal,.play-panel,.toast){color-scheme:dark;border-color:#9a764a}
+.app[data-theme=sandalwood] :is(.modal,.creation,.play-panel,.ending) button:disabled{
+  color:#b6a78f;background:#130f0b17;opacity:.9;border-color:var(--line-soft)
+}
+.app[data-theme=sandalwood] :is(.chip,.warn-box,.preset-entry,.story-options fieldset,.inline-tab-panel .player-card){
+  background:#180f0c3b;border-color:var(--line-soft);box-shadow:none
+}
+.app[data-theme=sandalwood] :is(.tone-good,.chip-good,.status-ok,.warm,.scene-receipt .tone-good){color:var(--jade)}
+.app[data-theme=sandalwood] :is(.tone-bad,.chip-bad,.status-err,.cold,.scene-receipt .tone-bad){color:var(--cinnabar)}
+.app[data-theme=sandalwood] .dot-good{background:#7abd9b}
+.app[data-theme=sandalwood] :is(.seal-jade,[data-season=夏] .play-season,.play-send.is-stop,.story-switch input:checked,.ink-tabs button[aria-pressed=true],.creation-step.is-active,.modal .xi-list button[aria-pressed=true],.settings-nav button[aria-pressed=true]){
+  background:var(--pine);border-color:#628878;color:#fff1d9
+}
+.app[data-theme=sandalwood] .seal-gold{background:#765029}
+.app[data-theme=sandalwood] :is(.bar,.hub-bar,.hub-modal .hub-relbar){background:#a37d4940}
+.app[data-theme=sandalwood] :is(.bar,.hub-bar)::after{background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#211a1799 calc(10% - 1px) 10%)}
+.app[data-theme=sandalwood] :is(.modal-title,.inline-tab-head b,.opening-head,.menu-era)::before,
+.app[data-theme=sandalwood] :is(.opening-head,.menu-era,.gate-action:not(.gate-primary))::after{filter:brightness(1.85) saturate(.78)}
+/* 主菜单题字用原题签的透明轮廓烫金，落款保留朱印。 */
+.app[data-theme=sandalwood] .menu-inner::before{
+  border-color:#af8952;background:var(--fillet) 6px 6px/28% auto no-repeat,linear-gradient(#39291bf0 0%,#201710ab 100%),var(--wash) center bottom/140% auto no-repeat,var(--old-leaf);
+  background-blend-mode:normal;box-shadow:0 0 0 3px #251915,0 0 0 4px #ae875570,inset 0 0 45px #130e0ce0
+}
+.app[data-theme=sandalwood] .menu-inner{border-color:#ad8350a6}
+.app[data-theme=sandalwood] .menu-title>span:first-child{
+  background:var(--gilt);
+  mask:url('./assets/study/lettering.webp') center/contain no-repeat;
+  -webkit-mask:url('./assets/study/lettering.webp') center/contain no-repeat
+}
+.app[data-theme=sandalwood] .menu-era{color:var(--gold)}
+.app[data-theme=sandalwood] :is(.menu-subtitle,.gate-links button){color:var(--ink)}
+.app[data-theme=sandalwood] .gate-status{color:#f4ddb8;background:#211810b8}
+.app[data-theme=sandalwood] .gate-action:not(.gate-primary){
+  background:var(--pine-leaf);color:#ffebc5;border-color:#b9955f;
+  box-shadow:inset 0 0 0 2px #1c211d,inset 0 0 0 3px #b48d5669
+}
+.app[data-theme=sandalwood] .gate-action:disabled{opacity:.78}
+.app[data-theme=sandalwood] .gate-links button:hover{color:var(--gold)}
+/* 入宫名册 */
+.app[data-theme=sandalwood] .creation .creation-step.is-done span{color:#fff2d6}
+.app[data-theme=sandalwood] .creation .creation-step.is-active span{color:#261911;background:#e7c185}
+.app[data-theme=sandalwood] .creation :is(.ambition-card,.difficulty-card,.creation-option){
+  background:#1b15117a;border-color:var(--line);box-shadow:inset 0 0 15px #1a110c42
+}
+.app[data-theme=sandalwood] .creation :is(.ambition-card,.difficulty-card,.creation-option):hover:enabled{background:var(--tint)}
+.app[data-theme=sandalwood] .creation :is(.ambition-card,.difficulty-card,.creation-option).is-active{
+  color:var(--ink);background:linear-gradient(90deg,#ac794e30,transparent),var(--old-leaf);box-shadow:var(--bound-edge);border-color:#cca166
+}
+/* 手卷、人物、抉择 */
+.app[data-theme=sandalwood] .play-story .narrative{box-shadow:inset 0 0 40px #170c075e}
+.app[data-theme=sandalwood] .play-story .narrative-inner:has(.msg-opening:only-of-type)::after{
+  mix-blend-mode:screen;opacity:.18;filter:sepia(.85)
+}
+.app[data-theme=sandalwood] .play-story{border-color:#926b42}
+.app[data-theme=sandalwood] .play-story .scene-turn{color:var(--jade)}
+.app[data-theme=sandalwood] :is(.scene-clock,.scene-receipt,.voice-head small){color:var(--muted)}
+.app[data-theme=sandalwood] .play-send:disabled{color:var(--muted)}
+.app[data-theme=sandalwood] :is(.action-list-glyph,.action-detail-glyph){
+  box-shadow:inset 0 0 0 2px #78291a,inset 0 0 0 3px #ecce9194;border-color:#ae7951
+}
+.app[data-theme=sandalwood] :is(.prose-dialogue-row,.whisper-msg){
+  --tone:#edbb7d;--rule:#ae805b;--ink:#ffeace;--paper:#35261f
+}
+.app[data-theme=sandalwood] :is(.prose-dialogue-row,.whisper-msg).is-player{
+  --tone:#abdbbf;--rule:#679a8a;--ink:#ebf3de;--paper:#213730
+}
+.app[data-theme=sandalwood] :is(.voice-panel,.whisper-speech){
+  background:linear-gradient(145deg,#422c20ee,#301f18f8),var(--grain) center/420px;box-shadow:0 1px 6px #140e0b38;color:var(--ink)
+}
+.app[data-theme=sandalwood] .is-player :is(.voice-panel,.whisper-speech),
+.app[data-theme=sandalwood] .msg-user-bubble{background:var(--pine-leaf);color:#e5efdf;border-color:#75a28b}
+.app[data-theme=sandalwood] .portrait-slot{
+  --frame:#d0a569;--rim:#996e44;
+  background:var(--vellum);box-shadow:inset 0 0 0 2px #211913,inset 0 0 0 3px var(--rim),0 3px 6px #201409c9
+}
+.app[data-theme=sandalwood] .portrait-slot.is-player{--frame:#a2cdb7;--rim:#739983;background:var(--pine-leaf)}
+.app[data-theme=sandalwood] .xi .xi-locked{color:var(--muted)}
+/* 地图与路标 */
+.app[data-theme=sandalwood] .map-view .map-hotspot:not([hidden]){
+  color:#ffecc4;background:#33271af7;border:1px solid #f0d09b;
+  box-shadow:0 2px 4px #100a08a3,inset 0 0 0 1px #2c1e13,inset 0 0 0 2px #bd905165
+}
+.app[data-theme=sandalwood] .map-view .map-hotspot:is(:hover,[aria-pressed=true]):not([hidden]),
+.app[data-theme=sandalwood] .map-gate span{background:var(--pine);color:#fff5de;border-color:#d0e4c5}
+.app[data-theme=sandalwood] .map-view .map-hotspot[aria-current]:not([hidden]){background:var(--ink-pad);color:#fff6dc}
+/* 设置、世界书、各模块 */
+.app[data-theme=sandalwood] .settings-nav button:not([aria-pressed=true]){background:#261b13a8}
+.app[data-theme=sandalwood] .settings-nav button:not([aria-pressed=true]):hover{background:var(--tint)}
+.app[data-theme=sandalwood] :is(.modal,.creation,.play-panel) :is(input:not([type=checkbox],[type=range],[type=radio]),textarea,select,.dev-pre){
+  color:var(--ink);background-color:#1e1712bb;border-color:#a58152aa;box-shadow:inset 0 2px 5px #100b094d
+}
+.app[data-theme=sandalwood] :is(.modal,.creation,.play-panel) :is(input,textarea)::placeholder{color:#c9b598}
+.app[data-theme=sandalwood] :is(.modal,.creation,.play-panel) option{background:#2d2119;color:var(--ink)}
+.app[data-theme=sandalwood] .modal :is(.settings,.dev-actions) select{
+  background:linear-gradient(45deg,transparent 50%,#d8b77f 50%) right 15px top 50%/6px 6px no-repeat,
+    linear-gradient(135deg,#d8b77f 50%,transparent 50%) right 9px top 50%/6px 6px no-repeat,#1e1712bb
+}
+.app[data-theme=sandalwood] .story-switch input:not(:checked)::before{background:var(--muted)}
+.app[data-theme=sandalwood] .settings-modal :is(.toggle,.xi-editor label,.preset-entry label) input[type=checkbox]:not(:checked){
+  border-color:#b39461;background:#241b17;box-shadow:inset 0 0 0 2px #191210
+}
+.app[data-theme=sandalwood] .model-list button[aria-pressed=true]{background:#26463a}
+.app[data-theme=sandalwood] .settings-modal input[type=range]{
+  background:linear-gradient(#d5b379,#d5b379) center/100% 2px no-repeat,
+    repeating-linear-gradient(90deg,#e7c786aa 0 1px,transparent 1px 10%) center/100% 10px no-repeat
+}
+/* 见闻正文与页脚沿用深色纸面，刊头画幅独立。 */
+.app[data-theme=sandalwood] .bulletin::after{border-color:#cba8687a;box-shadow:0 0 0 2px #211614,0 0 0 3px #bf8c5073}
+.app[data-theme=sandalwood] .bulletin article{--hue:var(--jade)}
+.app[data-theme=sandalwood] .bulletin article:is([data-section=palace],[data-section=scroll]){--hue:var(--gold)}
+.app[data-theme=sandalwood] .bulletin article p{color:var(--ink)}
+.app[data-theme=sandalwood] .bulletin h3::after,.app[data-theme=sandalwood] .bulletin-next::before,.app[data-theme=sandalwood] .bulletin-next::after{filter:brightness(1.6)}
+.app[data-theme=sandalwood] .bulletin .inline-tab-foot select{color:var(--gold);background:transparent;border:0;box-shadow:none}
+.app[data-theme=sandalwood] .bulletin .inline-tab-foot button:disabled{color:var(--muted)}
+
+/* 牛皮纸卷轴。纸心保留原来的细纤维，边缘压深，木轴和绳结独立于阅读区。 */
+.app[data-theme=kraft],[data-swatch=kraft] .theme-print{
+  --roll:linear-gradient(90deg,#24150c 0.6%,#724427 1%,#41200c 2%,#d3a55c 2.1%,#724019 2.6%,#583419 3%,transparent 3.1% 96.9%,#583419 97%,#724019 97.4%,#d3a55c 97.9%,#41200c 98%,#724427 99%,#24150c 99.4%),
+    linear-gradient(#2d170bd9 0%,#885025d1 12%,#bc8149c2 25%,#79441ad1 44%,#5a3215f2 65%,#311b10 92%),var(--timber) center/240px;
+  --cord:url('./assets/study/cord.svg');
+  --kraft-paper:linear-gradient(90deg,#7943183a,#ffe5b357 6%,#ffe6b851 89%,#9151192b),
+    radial-gradient(ellipse at 51% 42%,#cca05d54 21%,#b3782d7d 87%,#92501e99),var(--grain) center/380px;
+}
+[data-swatch=kraft] .theme-print{background:var(--kraft-paper);color:#40200c;border:0}
+[data-swatch=kraft] .theme-print::before{inset:0;background:var(--cord) 7px top/6px 9px repeat-y,var(--wash) bottom/100% auto no-repeat}
+[data-swatch=kraft] .theme-print::after{position:absolute;content:'';inset:0 0 auto;height:10px;background:var(--roll);box-shadow:0 1px 5px #3c2110aa}
+.app[data-theme=kraft]{
+  --ink:#29170c;--ink-soft:#35200e;--paper:#e2bb80;--paper-deep:#c59658;
+  --cinnabar:#681f14;--cinnabar-bright:#7c271d;--rubric:#5a2414;--gold:#4d280c;--gold-dim:#49260e;--gold-pale:#43230f;
+  --jade:#17382e;--old-gold:#a27535;--muted:#43260f;--text:var(--ink);--text-dim:#3e240f;
+  --line:#60371c80;--line-soft:#6e3a193d;--well:#ffe4ad40;--tint:#79381518;
+  --leaf:var(--kraft-paper);
+  --vellum:linear-gradient(115deg,#84461c97,#cc914dab 44%,#9150209c),var(--cloth) center/249px;
+  --old-leaf:linear-gradient(90deg,#723e1536,#f0bd751c 8% 92%,#723e1536),linear-gradient(106deg,#be844084,#d49a5077 42%,#bb7c367f),var(--grain) center/333px;
+  --bound-edge:inset 0 0 0 3px #d3a168a8,inset 0 0 0 4px #72411699,inset 0 0 24px #723b1335;
+  --desk:radial-gradient(ellipse at top left,#8c501e25,transparent),linear-gradient(#30180bd1,#1b0f07dc),var(--timber) center/414px;
+  --ink-pad:linear-gradient(115deg,#752719ba,#903524be,#631f14ce),url('./assets/study/rouge.webp') center/210px;
+  color:var(--ink);background:var(--desk);scrollbar-color:#82532c transparent
+}
+.app[data-theme=kraft] .menu-inner{
+  background:var(--cord) 1% top/8px 12px repeat-y,var(--cord) 99% top/8px 12px repeat-y,var(--old-leaf);
+  border-inline-color:#613514
+}
+.app[data-theme=kraft] .menu-inner::before{
+  background:var(--wash) 75% bottom/152% auto no-repeat,var(--leaf);background-blend-mode:multiply;
+  box-shadow:0 0 0 2px #dbb77caa,0 0 0 3px #71421dba,inset 0 0 28px #94460f54
+}
+.app[data-theme=kraft] .menu-inner::after,.app[data-theme=kraft] .menu-inner header::before,
+.app[data-theme=kraft] .play-story::before,.app[data-theme=kraft] .play-story::after{background:var(--roll)}
+.app[data-theme=kraft] .gate-action:not(.gate-primary){background:var(--old-leaf);box-shadow:var(--bound-edge);color:var(--ink)}
+.app[data-theme=kraft] :is(.gate-links button,.gate-status,.menu-era,.menu-subtitle){color:#45220e}
+.app[data-theme=kraft] .gate-status{background:#e8be7adb}
+.app[data-theme=kraft] .play-story{
+  background:var(--cord) left top/7px 10.5px repeat-y,var(--cord) right top/7px 10.5px repeat-y,var(--old-leaf);
+  border-inline-color:#9f6832
+}
+.app[data-theme=kraft] .play-story .narrative{background:var(--leaf);box-shadow:inset 0 0 18px #7940103d}
+.app[data-theme=kraft] :is(.modal,.play-panel,.ending-inner,.creation-main,.creation-summary,.play-ledger,.play-input){
+  border-color:#663519;box-shadow:var(--bound-edge),var(--shadow)
+}
+.app[data-theme=kraft] :is(.modal-head,.inline-tab-head,.modal-foot,.inline-tab-foot,.settings-nav,.creation-steps,.map-path){
+  background:var(--old-leaf);border-color:#7343179c
+}
+/* 卷轴本身由多层材质组成。分开绘制横边，避免重复指定背景尺寸让纸面失效。 */
+.app[data-theme=kraft] :is(.modal-head,.inline-tab-head,.ending-inner,.creation-main){
+  background:linear-gradient(#573019,#b67738 40%,#4b2815) top/100% min(5px,1vh) no-repeat,var(--leaf),var(--paper)
+}
+.app[data-theme=kraft] :is(.inline-tab-panel .player-card,.warn-box,.choice-card:not(.is-active),.preset-entry,.story-options fieldset){
+  background:#ffffda25;border-color:var(--line)
+}
+.app[data-theme=kraft] .settings-nav button:not([aria-pressed=true]){background:#ffe1a648}
+.app[data-theme=kraft] :is(.modal,.creation,.play-panel) :is(input:not([type=checkbox],[type=range],[type=radio]),textarea,select,.dev-pre){background-color:#ffe4b35c;border-color:var(--line)}
+.app[data-theme=kraft] :is(.modal,.creation,.play-panel,.ending) button:disabled{color:#5d3d23;opacity:.9}
+.app[data-theme=kraft] :is(.tone-good,.chip-good,.status-ok,.warm,.scene-turn,.scene-receipt .tone-good){color:#1d4033}
+.app[data-theme=kraft] :is(.tone-bad,.chip-bad,.status-err,.cold,.scene-receipt .tone-bad){color:#78271a}
+.app[data-theme=kraft] :is(.scene-clock,.scene-receipt,.xi .xi-locked){color:var(--muted)}
+.app[data-theme=kraft] .creation :is(.ambition-card,.difficulty-card,.creation-option).is-active{background:var(--old-leaf);border-color:var(--cinnabar)}
+.app[data-theme=kraft] :is(.prose-dialogue-row,.whisper-msg){--tone:#732719;--ink:#2c1a10;--rule:#8c5127;--paper:#eacf9f}
+.app[data-theme=kraft] :is(.voice-panel,.whisper-speech){background:linear-gradient(110deg,#deb575a1,#eac5848c),var(--grain) center/391px}
+.app[data-theme=kraft] .is-player :is(.voice-panel,.whisper-speech),.app[data-theme=kraft] .msg-user-bubble{background:linear-gradient(115deg,#a9af7eb5,#bbc29aab),var(--grain) center/323px;color:#1d3025;border-color:#6b704b}
+.app[data-theme=kraft] .portrait-slot{background:var(--old-leaf);box-shadow:inset 0 0 0 2px #ddb471,inset 0 0 0 3px #916031}
+.app[data-theme=kraft] .bulletin article{--hue:var(--jade)}
+.app[data-theme=kraft] .bulletin article:is([data-section=palace],[data-section=scroll]){--hue:var(--cinnabar)}
+.app[data-theme=kraft] .bulletin article p{color:var(--ink)}
+.app[data-theme=kraft] .bulletin::after{box-shadow:0 0 0 2px #eed29c99,0 0 0 3px #5f351690}
+.app[data-theme=kraft] .bulletin .inline-tab-foot select{background:none}
+@media(max-width:900px){
+  .app[data-theme=kraft] .play-story{background-size:4px 6px,4px 6px,auto,auto,333px}
+  .app[data-theme=kraft] .menu-inner{background-size:5px 7.5px,5px 7.5px,auto,auto,333px}
+}
+@media(max-width:355px){
+  .theme-print strong{font-size:18px;letter-spacing:.04em}
+  .theme-print strong::after{font-size:12px}
+  .theme-name{font-size:15px}
+}

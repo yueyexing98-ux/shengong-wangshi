@@ -1,0 +1,318 @@
+/* 正文中的人声。肖像位与对白分开，正文沿用阅读字号。 */
+.prose-dialogue-row,
+.whisper-msg {
+  --tone: #883827;
+  --rule: #b18659;
+  --ink: #39261e;
+  --paper: #fff9ec;
+}
+.prose-dialogue-row.is-player,
+.whisper-msg.is-player {
+  --tone: #285446;
+  --rule: #81a08a;
+  --ink: #1b392f;
+  --paper: #f3f7eb;
+}
+.prose-dialogue-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: .9em 0 1em;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.8;
+}
+.prose-dialogue-row.is-player { justify-content: flex-end; }
+.prose-dialogue-row.is-player :is(.prose-portrait-frame,.prose-portrait){order:1}
+.prose-portrait-frame { display: contents; }
+.prose-dialogue-row:first-child { margin-top: 0; }
+.prose-dialogue-row:last-child { margin-bottom: 0; }
+.voice-panel,
+.whisper-speech {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--rule) 62%, transparent);
+  border-inline-start: 3px solid var(--tone);
+  background: var(--paper);
+  padding: .62em 1.1em .76em;
+  box-shadow: 0 3px 9px #572b1110;
+  overflow-wrap: anywhere;
+}
+.is-player > .voice-panel,
+.whisper-msg.is-player .whisper-speech {
+  border-inline-start-width: 1px;
+  border-inline-start-color: var(--rule);
+  border-inline-end: 3px solid var(--tone);
+}
+.msg-prose:has(.prose-dialogue-row) { animation: none; }
+.prose-dialogue-row.is-long .voice-head { position: sticky; top: 0; z-index: 1; }
+.event-desc .prose-dialogue-row { font-size: 17px; }
+.voice-head {
+  padding-block: .3em;
+  margin-top: -.3em;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-width: min(9em, 100%);
+  margin-bottom: 0;
+  font: 600 .94em/1.4 var(--kai);
+  color: var(--tone);
+  letter-spacing: .08em;
+}
+.is-player .voice-head { flex-direction: row-reverse; }
+.is-player .voice-head::after { transform: rotate(180deg); }
+.voice-head::after {
+  content: "";
+  flex: 1;
+  min-width: 1em;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rule), transparent);
+  opacity: .65;
+}
+.voice-head small { font: 400 .81em/1.4 var(--serif); letter-spacing: .04em; }
+/* 独立肖像位，长对白滚动时只在本段内跟随。 */
+.portrait-slot {
+  --slot-width: 56px;
+  --frame: #91633c;
+  --rim: #bb9059;
+  --silk: #f4e4c7;
+  align-self: flex-start;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--slot-width);
+  aspect-ratio: 7 / 9;
+  flex: none;
+  display: block;
+  appearance: none;
+  padding: 0;
+  margin: 1px 0;
+  border: 1px solid var(--frame);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #fff6df, inset 0 0 0 3px var(--rim), 0 3px 6px #572b1117;
+  background: linear-gradient(145deg,#fff8 0%, transparent 52%,#6a472310),var(--silk);
+  color: var(--frame);
+}
+.is-long .prose-portrait, .whisper-portrait { position: sticky; top: 8px; }
+.portrait-slot.is-player { --frame: #3a6858; --silk: #dfe9db; --rim: #86a486; }
+.portrait-slot.is-clickable { cursor: pointer; }
+.portrait-slot.is-clickable:hover { filter: brightness(1.045); }
+.portrait-slot:focus-visible, .voice-name:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.portrait-slot::before, .portrait-slot::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--rim);
+}
+.portrait-slot::before { top: 2px; left: 2px; }
+.portrait-slot::after { bottom: 2px; right: 2px; }
+.portrait-empty {
+  position: absolute;
+  inset: 23% 21% 21%;
+  overflow: hidden;
+  opacity: .55;
+}
+.portrait-empty::before,.portrait-empty::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.portrait-empty::before { width: 54%; aspect-ratio: 1; left: 23%; top: 4%; }
+.portrait-empty::after { width: 100%; height: 74%; left: 0; top: 57%; }
+.voice-name {
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.voice-name:hover { text-decoration: underline; text-underline-offset: .22em; }
+.prose-dialogue,.whisper-speech {
+  line-height: 1.8;
+  letter-spacing: .025em;
+  white-space: pre-wrap;
+  line-break: strict;
+  text-wrap: pretty;
+}
+.prose-dialogue { display: block; padding-left: .55em; text-indent: -.9em; }
+.quote-mark { color: var(--tone); font-family: var(--serif); font-weight: 600; }
+.whisper-msg {
+  max-width: min(86%, 42em);
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.whisper-lines {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.whisper-msg.is-player { align-self: flex-end; flex-direction: row-reverse; }
+.whisper-msg.is-player .whisper-lines { align-items: flex-end; }
+.whisper-who { font: 500 16px/1.6 var(--kai); color: var(--text-dim); letter-spacing: .09em; }
+.whisper-letter {
+  max-width: 100%;
+  padding: .1em 0 .4em;
+  font: max(18px,var(--reading-size,18px))/2 var(--serif);
+  color: var(--text-dim);
+  background: repeating-linear-gradient(transparent 0 calc(2em - 1px), #815e3936 calc(2em - 1px) 2em);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.whisper-aside { color: var(--text-dim); line-height: 1.75; font-size: 15px; overflow-wrap: anywhere; }
+.whisper-speech {
+  max-width: 100%;
+  min-width: 0;
+  font-size: max(17px,var(--reading-size, 17px));
+  font-family: var(--serif);
+  padding: .5em .94em .5em 1.45em;
+  text-indent: -.9em;
+}
+@media (max-width:640px) {
+  .voice-panel { padding: .55em .62em .62em; }
+  .prose-dialogue { padding-left: .37em; }
+  .prose-dialogue-row, .whisper-msg { gap: 9px; }
+  .portrait-slot { --slot-width: 42px; }
+  .whisper-msg { max-width: 100%; }
+  .whisper-speech { padding-right: .6em; padding-left: 1.2em; }
+  .voice-head { font-size: .97em; }
+}
+
+
+/* 正文里两边共用一行高度。话说得长时让画像在本段内跟随，图集始终等比取景。 */
+.play-story .prose-dialogue-row{
+  --bust-width:clamp(98px,calc(var(--reading-size) * 5.7),130px);
+  align-items:stretch;
+}
+.play-story .prose-portrait-frame{
+  display:block;position:relative;flex:0 0 var(--bust-width);min-width:0;
+  min-height:calc(var(--bust-width) * 9 / 7);
+}
+.play-story .prose-portrait{
+  display:block;position:sticky;top:5px;overflow:hidden;
+  width:100%;height:100%;aspect-ratio:auto;margin:0;
+  max-height:calc(var(--bust-width) * 1.64);
+}
+.play-story .voice-panel{display:flex;flex-direction:column;justify-content:center}
+.play-story .voice-head{min-width:min(8em,100%)}
+.play-story .voice-name,.play-story .voice-head small{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .play-story .prose-dialogue-row{
+    --bust-width:min(26vw,calc(var(--reading-size) * 5.5));
+    gap:clamp(7px,2.2vw,12px);
+  }
+  .play-story .voice-panel{padding:.46em .57em .54em}
+  .play-story .voice-head{gap:.36em}
+}
+
+/* 手机中等长度的对白绕过肖像排版，图下方仍可继续读到整行文字。 */
+@media(max-width:540px){
+  .play-story .prose-dialogue-row.is-extended{
+    display:flow-root;--bust-width:clamp(80px,24vw,106px);
+    --bust-gap:.58em;
+  }
+  .play-story .prose-dialogue-row.is-extended .prose-portrait-frame{
+    float:left;z-index:1;width:var(--bust-width);height:calc(var(--bust-width) * 9 / 7);
+    margin:var(--bust-gap) .72em .35em .7em
+  }
+  .play-story .is-player.is-extended .prose-portrait-frame{
+    float:right;margin-inline:.72em .7em
+  }
+  .play-story .prose-dialogue-row.is-extended .voice-panel{
+    display:block;position:static;width:100%;padding:var(--bust-gap);
+    min-height:calc(var(--bust-width) * 9 / 7 + var(--bust-gap) * 2 + 2px);
+  }
+  .play-story .prose-dialogue-row.is-extended .voice-head{
+    min-width:0;
+  }
+  .play-story .prose-dialogue-row.is-extended .prose-dialogue{
+    display:block;padding-inline:0;text-indent:0;
+  }
+}
+/* 窄屏的长对白把头像与名签放在上方，台词用满纸面。 */
+@media(max-width:540px){
+  .play-story .prose-dialogue-row.is-long{
+    --bust-width:clamp(76px,22vw,97px);
+    --badge-height:calc(var(--bust-width) * 9 / 7 + 16px);
+    display:grid;grid-template-columns:var(--bust-width) minmax(0,1fr);
+    grid-template-rows:auto auto;gap:0;align-items:stretch;
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--tone);
+    padding:0 12px .58em;
+  }
+  .play-story .prose-dialogue-row.is-player.is-long{
+    grid-template-columns:minmax(0,1fr) var(--bust-width);
+    border-left:1px solid var(--line);border-right:3px solid var(--tone)
+  }
+  .app .play-story .is-long>.voice-panel{display:contents}
+  .app .play-story .is-long :is(.prose-portrait-frame,.voice-head){
+    grid-row:1;box-sizing:border-box;padding-block:8px;border-bottom:1px solid var(--line-soft);
+    min-height:var(--badge-height);z-index:1;margin:0;background:var(--paper);box-shadow:none
+  }
+  .app .play-story .is-long :is(.prose-portrait-frame,.voice-head){position:sticky;top:0}
+  .play-story .is-long .prose-portrait{top:auto;position:relative;aspect-ratio:7/9;height:auto}
+  .play-story .is-long .voice-head{
+    grid-column:2;min-width:0;padding-inline-start:15px;gap:2px;flex-flow:column nowrap;
+    align-items:flex-start;justify-content:center;font-size:1em;
+  }
+  .play-story .is-long.is-player .prose-portrait-frame{grid-column:2}
+  .play-story .is-long.is-player .voice-head{
+    grid-column:1;align-items:flex-end;padding-inline:0 15px
+  }
+  .play-story .is-long .voice-head:after{
+    height:1px;width:min(6em,95%);flex:none;margin-top:5px
+  }
+  .play-story .is-long .prose-dialogue{grid-row:2;grid-column:1/-1;margin:.45em 0 0}
+}
+
+/* 游戏模式按场景排版，行动与结算都让位于正文。 */
+.play-story .scene-turn {
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: .9em;
+  margin-top: .35em;
+  margin-bottom: -.42em;
+  line-height: 1.65;
+  font-size: max(15px, calc(var(--reading-size) - 3px));
+  color: #285244;
+}
+.scene-turn::after {
+  content: "";
+  height: 1px;
+  flex: 1 0 1.2em;
+  align-self: center;
+  background: linear-gradient(90deg, #b89b6f99, transparent);
+}
+.scene-clock { flex-shrink: 0; color: #855836; font-size: .94em; letter-spacing: .04em; }
+.scene-choice { font-weight: 600; overflow-wrap: anywhere; }
+.scene-receipt {
+  display: flex;
+  align-items: baseline;
+  gap: .4em 1.1em;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 760px;
+  margin: -.36em auto 0;
+  font: 14px/1.6 var(--serif);
+  color: #755337;
+}
+.scene-receipt .tone-good { color:#265746; }
+.scene-receipt .tone-bad { color:#943e30; }
+.mode-intro { margin: 4px 0; font-size: 14px; line-height: 1.75; color: var(--text-dim); }
+@media (max-width: 480px) {
+  .play-story .scene-turn { gap: .6em; }
+  .scene-turn::after { display: none; }
+}

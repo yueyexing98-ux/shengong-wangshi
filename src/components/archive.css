@@ -1,0 +1,37 @@
+.xi{color:var(--ink);line-height:1.7;font-size:15px;overflow-wrap:anywhere}
+.xi-panel{padding:clamp(14px,3vw,32px)}
+.xi h3,.xi h4{color:var(--rubric);font:normal 22px/1.45 var(--kai);margin:16px 0 10px}
+.xi h4{font-size:18px}
+.xi span,.xi small,.xi p.xi-conditions{color:var(--muted);font-size:14px}
+.xi p{white-space:pre-line;line-height:1.9;font-size:15px;margin:10px 0}
+.xi .xi-verse{color:var(--ink);font-family:var(--kai);font-size:17px}
+.xi-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.xi button{font:inherit;color:var(--ink);border:1px solid var(--line);padding:6px 11px;background:transparent;cursor:pointer}
+.xi button:is(:hover,[aria-pressed=true]){color:var(--rubric);border-color:var(--line);background:var(--tint)}
+.xi button:disabled{opacity:.45}
+.xi input:not([type=checkbox]),.xi textarea{background:var(--well);border:1px solid var(--line);padding:9px;color:var(--ink);width:100%;font:inherit;max-width:100%;box-sizing:border-box}
+.xi input[type=number]{max-width:75px;padding:4px}
+.xi input[type=checkbox]{accent-color:var(--cinnabar);width:16px;height:16px}
+.xi textarea{resize:vertical;min-height:180px}
+.xi .xi-editor textarea.xi-bio{min-height:clamp(250px,40dvh,420px);line-height:1.8;padding:12px}
+.xi details,.xi article,.xi-locked{border:1px solid var(--line);padding:13px 16px;background:transparent;margin:6px 0}
+.xi summary{cursor:pointer;color:var(--ink);font:18px/1.55 var(--kai)}
+.xi details[open]{background:transparent;border-color:var(--line)}
+.xi details[open] summary{margin-bottom:10px}
+.xi-locked{color:var(--ink);text-align:center}
+.xi-cards,.xi-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start;margin-top:12px}
+.xi-book-grid{grid-template-columns:minmax(180px,1fr) minmax(0,2fr)}
+.xi-list,.xi-editor{display:flex;flex-direction:column;gap:8px}
+.xi-list{max-height:320px;overflow-y:auto;margin:8px 0}
+.xi-list button{text-align:left}
+.xi-filters{gap:6px;margin-top:14px}
+.xi-filters button{font-size:14px;padding:5px 9px}
+.event-desc{white-space:pre-line}
+@media(max-width:700px){
+ .xi-cards,.xi-book-grid{grid-template-columns:minmax(0,1fr)}
+ .xi-list{max-height:140px}
+ .xi-line{gap:6px}
+ .xi button{font-size:14px}
+ .xi .xi-editor textarea{min-height:140px}
+ .settings-nav button{padding:10px 0;white-space:normal}
+}

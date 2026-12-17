@@ -1,0 +1,73 @@
+.painted-face {
+  display:block; position:relative; width:100%; aspect-ratio:7/9; overflow:hidden;
+  background:#f7f2e8; flex:none; isolation:isolate;
+}
+/* 头像以各自格子的中心定位。宽和高取较大覆盖率，画面四周多盖半个像素，防止相邻格子露边。 */
+.painted-face{container-type:size}
+.painted-face img{
+  display:block;position:absolute;max-width:none;max-height:none;pointer-events:none;
+  top:50%;left:50%;transform:translate(var(--portrait-x),var(--portrait-y));
+  height:auto;width:calc(100% * var(--portrait-cols));
+  width:calc((max(100cqw,100cqh * 7 / 9) + 1px) * var(--portrait-cols));
+}
+.app .portrait-slot > .painted-face{position:absolute;inset:3px;width:auto;height:auto;aspect-ratio:auto;}
+.app .portrait-slot::after,.app .portrait-slot::before{z-index:1;pointer-events:none}
+.app .name-preview>.painted-face{width:60px;box-shadow:0 0 0 1px var(--line)}
+.app .player-identity .portrait-slot.self-portrait{width:64px;align-self:center}
+.face-title{display:flex;align-items:center;gap:1em;font-size:16px;margin:18px 0 9px;color:var(--text)}
+.face-title small{font-weight:400;color:var(--jade)}
+.face-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:570px;}
+.app .creation-looks .face-choices button{
+  min-width:0;padding:4px;text-align:center;border:1px solid var(--line);position:relative;cursor:pointer;
+  font:inherit; color:var(--text);background:transparent;font-size:13px;
+}
+.face-choices button>span:last-child{display:block;line-height:1.9}
+.app .creation-looks .face-choices button:hover{border-color:var(--jade)}
+.app .creation-looks .face-choices button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--jade);border-color:var(--jade);background:var(--tint)}
+.face-choices button[aria-pressed=true]::after{
+  content:'✓';position:absolute;right:3px;top:3px;text-align:center;width:20px;
+  color:#fff;background:#35594e;font:600 14px/20px system-ui;
+}
+.face-look{font-size:13px;line-height:1.7;color:var(--text);margin:9px 0 0}
+.app .hub-modal .figure-card{
+  display:block;position:relative;flex:none;cursor:zoom-in;width:clamp(98px,15vw,172px);
+  aspect-ratio:2/3;height:auto;min-height:0;padding:0;border:1px solid var(--line);background:#f7f2e8;color:#503828;
+  overflow:hidden;box-shadow:0 2px 7px #28150512;border-radius:2px;
+}
+.app .hub-modal .npc-head{align-items:center}
+.app .hub-modal .figure-card img,.app .hub-modal .figure-view img{
+  display:block;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;
+}
+.app .hub-modal .figure-card::after{
+  content:'⤢';position:absolute;right:2px;bottom:2px;width:21px;
+  font:16px/21px system-ui;color:#654927;background:#faf5e9d9;
+}
+.app .hub-modal .xi-cards details[open]>.figure-card,
+.app .hub-modal .xi-cards details[open]>.painted-face{width:min(75%,210px);margin:10px auto;}
+.app .hub-modal .xi-cards details[open]>.painted-face{width:120px}
+.app .hub-modal dialog.figure-view{
+  margin:auto;border:0;box-shadow:0 20px 100px #0005;padding:0;
+  width:min(94vw,58dvh,720px);height:auto;aspect-ratio:2/3;max-width:none;max-height:none;
+  background:#f7f2e8;overflow:hidden;
+}
+.figure-view::backdrop{background:rgba(19,14,12,.78)}
+.app .hub-modal .figure-view .hub-btn{position:absolute;top:10px;right:10px;color:#43301f;background:#fffaf0db;border:1px solid #8f714b85}
+.app .creation-identity{container-type:inline-size}
+.app .creation-identity .face-choices{grid-template-columns:repeat(3,minmax(0,1fr));max-width:348px}
+@container (min-width:535px){
+  .app .creation-identity .face-choices{grid-template-columns:repeat(6,minmax(0,1fr));max-width:625px}
+}
+@media(min-width:1000px){
+  .app .creation-identity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,3.5vw,62px);align-items:start}
+  .app .creation-identity .face-choices{grid-template-columns:repeat(3,minmax(0,1fr));max-width:342px}
+  .app .creation-identity .face-title{margin-top:0}
+}
+.app .event-modal .letter-head{display:flex;gap:13px;align-items:center;min-width:0}
+.app .letter-head>.painted-face{width:58px;box-shadow:0 0 0 1px var(--line)}
+.app .hub-modal .xi-cards .archive-look{margin:10px 0;padding-inline-start:10px;border-inline-start:2px solid var(--line);line-height:1.75;font-size:.95em}
+@media(max-width:620px){
+  .face-choices{grid-template-columns:repeat(3,minmax(0,1fr));max-width:300px;gap:7px}
+  .app .name-preview>.painted-face{width:42px}
+  .app .player-identity .portrait-slot.self-portrait{width:52px}
+  .app .hub-modal .figure-card{width:clamp(85px,26vw,128px)}
+}

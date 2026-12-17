@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dist-share.zip
+.tools/
+*.tmpdir/
+.DS_Store
+.env
+.env.*
+*.log
+*.zip
+*.pem
+*.key
+*.tmp
+screenshots/
+verification/
+*.local
+# Original artwork masters are kept separately. WebP versions are the runtime assets.
+src/assets/**/*.png

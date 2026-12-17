@@ -1,0 +1,91 @@
+/* 整幅画连同光雾一起裁切，保持像素坐标一致，避免缩放、旋屏后灯火偏离灯笼。 */
+.gate-art{
+ position:absolute;width:max(100cqw,177.6833cqh);aspect-ratio:1672/941;
+ left:89%;top:42%;transform:translate(-89%,-42%);isolation:isolate
+}
+.gate-art::before,.gate-art svg{position:absolute;inset:0;width:100%;height:100%}
+.gate-art::before{content:'';background:url('../assets/study/scenes/court-dusk.webp') center/100% 100% no-repeat,url('../assets/study/scenes/court-dusk-small.webp?inline') center/100% 100% no-repeat;filter:saturate(.73) sepia(.09) contrast(.95)}
+.gate-art svg{display:block;overflow:hidden}
+@media(orientation:portrait),(max-width:559px){
+ .gate-art{
+   width:max(100cqw,100cqh);aspect-ratio:1;left:clamp(min(0px,100cqw - 100cqh),50cqw - 58cqh,0px);
+   top:min(0px,12cqh - 12cqw);transform:none
+ }
+ .gate-art::before{background-image:url('../assets/study/scenes/court-mobile.webp'),url('../assets/study/scenes/court-mobile-small.webp?inline');filter:saturate(.78) contrast(.98)}
+}
+.return-flight,.gate-petal{opacity:0}
+.gate-cirrus,.gate-haze,.gate-lights,.lamp-aura,.lamp-flame,.lamp-shade{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .gate-cirrus{animation:cloud-current 31s -7s ease-in-out infinite alternate}
+ .gate-cirrus.high-cloud{animation-duration:44s;animation-delay:-27s}
+ .gate-haze{animation:valley-current 14s -6s ease-in-out infinite alternate}
+ .gate-haze.low-haze{animation:low-current 19s -13s ease-in-out infinite alternate}
+ .return-flight{animation:evening-flight 37s linear 1.8s infinite}
+ .distant-flight{animation:far-flight 37s linear 18s infinite}
+ .bird-wings{animation:wingbeat 2.1s ease-in-out infinite}
+ .returning-bird:nth-child(2) .bird-wings{animation-duration:1.83s;animation-delay:-1.44s}
+ .returning-bird:nth-child(3) .bird-wings{animation-duration:2.22s;animation-delay:-.62s}
+ .returning-bird:nth-child(4) .bird-wings{animation-duration:1.94s;animation-delay:-.22s}
+ .gate-petal{animation:petal-current 18s -4s ease-in-out infinite}
+ .lamp-aura,.lamp-flame,.gate-lights{mix-blend-mode:screen;animation:lamp-aura 6.7s ease-in-out infinite}
+ .lamp-flame{animation:lamp-flame 3.7s -1.3s ease-in-out infinite}
+ .gate-lights{animation-duration:9s;animation-delay:-6s}
+ .lamp-shade{animation:lamp-dim 6.7s ease-in-out infinite}
+}
+@keyframes evening-flight{
+ 0%{transform:translate(558px,354px) scale(.54);opacity:0}
+ 3%{transform:translate(478px,337px) scale(.75);opacity:.77}
+ 9%{transform:translate(320px,306px) scale(1);opacity:.9}
+ 13%{transform:translate(215px,310px) scale(.9);opacity:.8}
+ 16%{transform:translate(138px,322px) scale(.8);opacity:.52}
+ 19%,100%{transform:translate(63px,349px) scale(.6);opacity:0}
+}
+@keyframes far-flight{
+ 0%{transform:translate(138px,421px) scale(-.42,.42);opacity:0}
+ 4%{transform:translate(242px,394px) scale(-.58,.58);opacity:.65}
+ 11%{transform:translate(421px,355px) scale(-.67,.67);opacity:.73}
+ 17%,100%{transform:translate(574px,293px) scale(-.46,.46);opacity:0}
+}
+@keyframes wingbeat{
+ 0%,23%,48%{transform:scaleY(.92)}
+ 11%,34%,58%{transform:scaleY(-.6)}
+ 70%,90%{transform:scaleY(.33)}
+ 95%{transform:scaleY(.46)}
+}
+@keyframes cloud-current{
+ 0%{transform:translate(42px,-6px);opacity:.09}
+ 48%{opacity:.22}
+ 100%{transform:translate(-57px,8px);opacity:.12}
+}
+@keyframes valley-current{
+ 0%{transform:translate(23px,-3px);opacity:.1}
+ 37%{opacity:.27}
+ 74%{opacity:.19}
+ 100%{transform:translate(-30px,4px);opacity:.11}
+}
+@keyframes low-current{
+ 0%{transform:translate(19px,2px);opacity:.18}
+ 45%{opacity:.08}
+ 82%{opacity:.25}
+ 100%{transform:translate(-16px,-4px);opacity:.19}
+}
+@keyframes lamp-aura{
+ 0%,100%{opacity:.23}16%{opacity:.39}28%{opacity:.18}37%{opacity:.34}
+ 58%{opacity:.06}64%{opacity:.18}72%{opacity:.12}88%{opacity:.41}
+}
+@keyframes lamp-dim{0%,38%,84%,100%{opacity:0}58%{opacity:.2}64%{opacity:.07}72%{opacity:.12}}
+@keyframes lamp-flame{
+ 0%,100%{opacity:.34;transform:translateY(0)}
+ 19%,54%{opacity:.72;transform:translateY(-4px)}
+ 27%,67%{opacity:.22;transform:translateY(5px)}
+ 35%,81%{opacity:.49;transform:translateY(-2px)}
+ 43%,94%{opacity:.18;transform:translateY(3px)}
+}
+@keyframes petal-current{
+ 0%{opacity:0;transform:translate(0,0) rotate(14deg)}
+ 7%{opacity:.78}
+ 18%{transform:translate(-92px,142px) rotate(-90deg) scaleY(.38)}
+ 30%{transform:translate(-61px,238px) rotate(33deg)}
+ 49%{transform:translate(-188px,390px) rotate(-156deg) scaleY(.44);opacity:.69}
+ 67%,100%{transform:translate(-295px,622px) rotate(-224deg);opacity:0}
+}

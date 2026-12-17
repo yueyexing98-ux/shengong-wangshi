@@ -1,0 +1,259 @@
+.palace-window {
+  /* 将画框限制在本窗内，底图不依赖动态特效。 */
+  contain: strict;
+  color-scheme: light;
+  color: #241d19;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  background:var(--lattice) center/28px,var(--desk);
+}
+.palace-painting {
+  /* 宫景和倒影一起等比铺满内框，极矮的桌面窗口只裁上下。 */
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: #1b243a;
+  overflow: hidden;
+}
+.palace-painting > :is(svg,.palace-base,.palace-light,.court-breeze) { position:absolute;inset:0;width:100%;height:100%; }
+.palace-painting > :is(.palace-light,.court-breeze)[hidden] {display:none}
+[data-phase="深夜"] .palace-base {opacity:.24}
+[data-phase="入夜"] .palace-base {opacity:.56}
+[data-phase="午后"] .palace-base {opacity:.86}
+.lake-motion { position:absolute;pointer-events:none; }
+.palace-window::after { content:"";position:absolute;inset:0;box-shadow:inset 0 0 16px #27190866; }
+
+.window-air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.window-air i {
+  display:none;
+  position:absolute;
+  top:-6%;
+  opacity:0;
+  width:calc(var(--size)*clamp(4px,.63cqw,10px));
+  height:calc(var(--size)*clamp(2.5px,.47cqw,7px));
+  border-radius:80% 18% 60% 36%;
+  background:linear-gradient(135deg,#fff4dc,#e9908d);
+  box-shadow:0 .4px .5px #9d364469;
+}
+.window-air[data-effect="maple"] i {
+  width:calc(var(--size)*clamp(5px,1.06cqw,17px));
+  height:calc(var(--size)*clamp(5px,1.12cqw,18px));
+  background:linear-gradient(120deg,#e7aa55,#923b20);
+  clip-path:polygon(51% 100%,45% 75%,14% 72%,23% 60%,1% 29%,39% 45%,49% 3%,64% 42%,90% 29%,79% 55%,97% 64%,53% 78%);
+}
+.window-air[data-effect="maple"] i:nth-child(odd) { background:linear-gradient(140deg,#efba72,#bf5629); }
+.window-air[data-effect="light"] i {display:none}
+.window-air[data-effect="firefly"] i {
+  top:calc(56% + var(--float));
+  border-radius:50%;
+  rotate:0deg;
+  width:calc(var(--size)*clamp(1.6px,.29cqw,3.7px));
+  height:auto;
+  aspect-ratio:1;
+  background:#fff6bb;
+  box-shadow:0 0 2px 1px #f5f084aa,0 0 6px 1px #ede57b77;
+  animation-name:court-firefly;
+}
+.window-air[data-effect="snow"] i,.window-air[data-effect="frost"] i {
+  width:calc(var(--size)*clamp(1.5px,.26cqw,4px));
+  height:auto;
+  aspect-ratio:1.13;
+  border-radius:50%;
+  background:#fffdf4;
+  box-shadow:0 0 1px #f6feff88;
+}
+.window-air[data-effect="snow"] i {animation-name:court-snow}
+.window-air[data-effect="frost"] i {top:calc(64% + var(--float));animation-name:court-glint}
+.window-air[data-effect="rain"] i {
+  width:clamp(.65px,.076cqw,1.2px);
+  height:calc(var(--size)*clamp(5px,2.19cqh,22px));
+  rotate:0deg;
+  background:linear-gradient(transparent,#eff8ffab 74%,#f8fbffc2);
+  box-shadow:none;
+  animation-name:court-rain;
+}
+.play-screen:is([data-watch="入夜"],[data-watch="深夜"]) .window-air:is([data-effect="petal"],[data-effect="maple"]) i {
+  filter:brightness(.67) saturate(.7);
+}
+
+/* 画纸上的光影与粒子分开。交叠时旧画完全保留，避免过渡中段透出底色。 */
+.court-images, .court-air, .court-images > .court-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.court-air { z-index: 1; container-type:size; mask-image: linear-gradient(black 60%, transparent 95%); }
+@media (min-width:901px) and (min-height:531px) {
+  .court-images, .court-air { inset: 4px 16px; overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play-season {
+    transition: background-color var(--court-fade), border-color var(--court-fade), box-shadow var(--court-fade);
+  }
+  .court-frame:not(:first-child) { animation: court-dissolve var(--court-fade) ease-in-out; }
+  .window-air:not(:last-child) { animation: court-dissolve var(--court-fade) ease-in-out reverse both; }
+  .watch-mark > .court-frame:not(:last-child) { animation: court-dissolve var(--court-fade) ease-in-out reverse both; }
+  .watch-mark > .court-frame:not(:first-child) { animation-timing-function: ease-in; }
+  .window-air i {
+    display: block;
+    animation: court-drift 8s linear infinite;
+  }
+  [data-mark="清晨"] path:first-child { animation: court-rise 6s ease-in-out infinite alternate; }
+  [data-mark="正午"], [data-mark="入夜"] { transform-origin: 24px 24px; }
+  [data-mark="正午"] { animation: court-noon 52s linear infinite; }
+  [data-mark="午后"] circle { animation: court-twinkle 5s ease-in-out infinite alternate; }
+  [data-mark="入夜"] { transform-origin: 24px 3px; animation: court-swing 3.5s ease-in-out infinite alternate; }
+  [data-mark="深夜"] path:not(:first-child) { animation: court-twinkle 2.6s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .court-frame:not(:last-child) { display: none; }
+}
+@keyframes court-dissolve { from { opacity: 0; } to { opacity: 1; } }
+@keyframes court-drift {
+  0% {transform:translate(0,0) rotate(var(--turn));opacity:0}
+  12% {transform:translate(4cqw,20cqh) rotate(calc(var(--turn) + 67deg)) rotateX(30deg);opacity:0}
+  18% {opacity:.78}
+  31% {transform:translate(var(--drift),44cqh) rotate(calc(var(--turn) + 155deg)) rotateX(116deg);opacity:.65}
+  43% {transform:translate(5cqw,67cqh) rotate(calc(var(--turn) + 228deg)) rotateX(226deg);opacity:.54}
+  55% {transform:translate(calc(4cqw + var(--drift)),83cqh) rotate(calc(var(--turn) + 345deg)) rotateX(289deg);opacity:0}
+  100% {transform:translate(10cqw,92cqh);opacity:0}
+}
+@keyframes court-snow {
+  0% {transform:translate(0,0);opacity:0}
+  12% {opacity:.68}
+  37% {transform:translate(3cqw,42cqh) rotate(65deg);opacity:.43}
+  67% {transform:translate(var(--drift),72cqh) rotate(125deg);opacity:.75}
+  100% {transform:translate(5cqw,105cqh) rotate(234deg);opacity:0}
+}
+@keyframes court-firefly {
+  0% {opacity:0;transform:translate(0,0)}
+  16% {opacity:.32}
+  25% {opacity:.88;transform:translate(1cqw,-2.2cqh)}
+  39% {opacity:.06}
+  56% {opacity:.57;transform:translate(-.56cqw,-5cqh)}
+  75%,100% {opacity:0;transform:translate(1.6cqw,1.3cqh)}
+}
+@keyframes court-glint {
+  0%,26%,44%,100% {opacity:0}
+  34% {opacity:.68}
+}
+@keyframes court-rain {
+  0% {opacity:0;transform:translate(0,0) rotate(11deg)}
+  14%,70% {opacity:.57}
+  100% {opacity:0;transform:translate(-21cqh,109cqh) rotate(11deg)}
+}
+@media (max-width: 364px) {
+  .play-time { gap: 4px; }
+  .play-time .watch-mark { width: 24px; height: 24px; }
+  .play-time .play-calendar { font-size: 11px; }
+}
+@media (max-width: 345px) {
+  .play-screen .play-top { padding-inline: 8px; }
+  .play-time b { letter-spacing: 0; }
+  .play-time .play-calendar { word-spacing: -1px; }
+}
+
+
+@keyframes court-twinkle { from { opacity: .25; } to { opacity: 1; } }
+@keyframes court-rise { from { transform: translateY(1px); } to { transform: translateY(-3px); } }
+@keyframes court-noon { to { transform: rotate(360deg); } }
+@keyframes court-swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+/* 从同一张图的底边取景，保留桥岸和下方倒影。 */
+@media (max-width:900px),(max-height:530px){
+ .study-window .palace-painting{width:100%;top:auto;bottom:0;transform:translateX(-50%)}
+ .study-window .court-air{width:100%;margin:auto;container-type:size}
+ .play-screen[data-writing=false][data-panorama=false] .palace-painting{
+   bottom:min(0px,calc(min(65px,var(--compact-height)*.6) - 15.7vw))
+ }
+}
+
+/* 只展开原有画框，题签不占画心的宽度。 */
+.play-screen[data-writing=false] .study-window{pointer-events:auto}
+.study-window .court-toggle{
+  position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;
+  background:transparent;appearance:none;cursor:zoom-in;touch-action:manipulation;
+}
+.court-toggle[aria-expanded=true]{cursor:zoom-out}
+.court-toggle:focus-visible{outline:2px solid #fff6d6;outline-offset:-5px;box-shadow:inset 0 0 0 6px #271a0c99}
+.court-toggle:disabled{display:none}
+.scene-toggle{
+  z-index:2;grid-area:window;justify-self:end;align-self:end;min-width:48px;min-height:44px;
+  background:none;border:0;padding:0;margin:0 17px 4px 0;color:#fff7df
+}
+.scene-toggle span{
+  display:flex;align-items:center;justify-content:center;gap:3px;background:#291e14b8;
+  padding:6px 7px;font:15px/1.25 var(--serif);text-shadow:0 1px 3px #180a05;
+  border:1px solid #eedbae7a;border-radius:2px
+}
+.scene-toggle svg{transition:transform .24s ease}
+.scene-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.scene-toggle:hover span,.scene-toggle:focus-visible span{background:#302316eb}
+@media(max-width:900px),(max-height:530px){
+ .scene-toggle{margin:0 0 0 -8px;width:50px;display:flex;justify-self:start;justify-content:start}
+ .scene-toggle span{writing-mode:vertical-rl;padding:0;width:42px;height:100%;border:0;border-right:1px solid #cfac6b91;letter-spacing:.1em;font-size:16px;border-radius:0;background:#271c13a8}
+ .play-screen[data-writing=true] .scene-toggle{display:none}
+ .play-screen[data-panorama=true]{
+   --scene-height:max(var(--compact-height),min(calc(60vw - 47px - env(safe-area-inset-top)),52dvh))
+ }
+ .play-screen[data-panorama=true] .study-window{
+   pointer-events:auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none
+ }
+ @media(min-aspect-ratio:9/10){
+   .play-screen[data-panorama=true] .study-window :is(.palace-window,.court-toggle){height:max(100%,60vw)}
+ }
+ .play-screen[data-writing=false][data-panorama=true] .study-window::before{position:sticky;display:block;top:0;pointer-events:none}
+ /* 题签以收起时的窗景为准，展开、收回和中途反向时都不跟随网格行高伸缩。 */
+ .play-screen > :is(.scene-toggle,.bulletin-tab){
+   height:min(var(--compact-height),92px);align-self:start;
+   margin-top:max(0px,calc((var(--compact-height) - 92px) / 2))
+ }
+ @media(prefers-reduced-motion:no-preference){
+  .play-screen[data-writing=false]{transition:grid-template-rows .32s cubic-bezier(.3,.65,.3,1)}
+  .play-screen[data-writing=false] .palace-painting{transition:bottom .32s cubic-bezier(.3,.65,.3,1)}
+ }
+}
+@media(min-width:901px) and (min-height:531px){
+ .scene-toggle{grid-area:clock;align-self:center;margin:0 106px 0 0;min-width:74px}
+ .scene-toggle span{background:#453121cc;padding:9px 10px;font-size:17px}
+ .play-screen .play-top{padding-right:192px}
+ @media(max-width:1120px){
+  .play-top-side button span,.play-top .play-season{display:none}
+  .play-top button{padding-inline:6px}
+ }
+ .play-screen[data-panorama=true] .study-window{
+   position:fixed;grid-area:auto;inset:0;margin:auto;width:min(97vw,calc(159dvh + 32px));height:auto;aspect-ratio:5/3;
+   z-index:7;box-shadow:0 0 0 120vmax #140e0be8
+ }
+ .play-screen[data-panorama=true]>:is(.scene-toggle,.bulletin-tab){z-index:8}
+ .play-screen[data-panorama=true]>:is(.play-top,.play-story,.play-input,.play-choices){visibility:hidden}
+ .play-screen[data-panorama=true] .court-images,.play-screen[data-panorama=true] .court-air{inset:0}
+ .play-screen[data-panorama=true] .study-window>i,.play-screen[data-panorama=true] .study-window::after{display:none}
+}
+
+/* 仅窗框内。风雨天收起鸟群，冬水减弱，关闭动效时保持原画。 */
+.wild-geese{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .wild-geese{animation:geese-pass 41s linear -2s infinite}
+ .bird-wing{transform-origin:0 0;animation:wing-beat 1.4s ease-in-out infinite}
+}
+@keyframes geese-pass{
+ 0%{transform:translate(235px,231px);opacity:0}
+ 4%{opacity:.56}
+ 13%{transform:translate(363px,216px);opacity:.63}
+ 22%{transform:translate(459px,198px);opacity:.54}
+ 34%,100%{transform:translate(599px,158px);opacity:0}
+}
+@keyframes wing-beat{0%,100%{transform:scaleY(1)}35%{transform:scaleY(-.57)}65%{transform:scaleY(.77)}}

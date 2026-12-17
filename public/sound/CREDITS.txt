@@ -1,0 +1,35 @@
+《深宫往事》背景音乐
+配乐作者 PeriTune
+作者网站及授权说明 https://peritune.com/about/
+以下配乐作品按 Creative Commons Attribution 4.0 International 授权。
+https://creativecommons.org/licenses/by/4.0/
+上述许可只适用于列出的曲目，作者与本游戏无隶属或背书关系。
+
+主菜单与入宫名册  Shenxian_Drumless  © 2020 PeriTune
+原曲 https://peritune.com/blog/2020/06/05/shenxian/
+素材 https://peritune.com/loop/PerituneMaterial_Shenxian_Drumless_loop.zip
+官方无鼓循环版。对低频做轻微滤波，调整增益，转为 MP3。文件 shenxian.mp3。
+
+日常游玩与关闭事件配乐时的结局  Taohua (melody off)  © 2021 PeriTune
+原曲 https://peritune.com/blog/2021/03/03/taohua/
+素材 https://peritune.com/loop/PerituneMaterial_Taohua_melodyoff_loop.zip
+官方去主旋律循环版。调整低频和高频，轻微压缩动态，降低响度，转为 MP3。文件 taohua.mp3。
+
+重要事件配乐均采用 PeriTune 官方素材，调整频响、动态与响度，转为 MP3。
+宫宴与节令  © 2018 PeriTune  Wuxia2_Guzheng_Pipa，循环版，速度 94%。banquet.mp3
+https://peritune.com/blog/2018/10/13/wuxia2/
+https://peritune.com/loop/PerituneMaterial_Wuxia2_Guzheng_Pipa_loop.zip
+
+宫中危机  © 2023 PeriTune  Black_Crystal，循环版的序奏节选，速度 78%，交叠衔接。intrigue.mp3
+https://peritune.com/blog/2023/11/23/black_crystal/
+https://peritune.com/music/Peritune_Black_Crystal.zip
+
+家书、病中  © 2019 PeriTune  Oboro，循环版，速度 96%。letter.mp3
+https://peritune.com/blog/2019/04/08/oboro/
+https://peritune.com/loop/PerituneMaterial_Oboro_loop.zip
+
+夜半琴声、终局  © 2018 PeriTune  Sakuya4。parting.mp3
+https://peritune.com/blog/2018/12/21/sakuya4/
+https://peritune.com/music/PerituneMaterial_Sakuya4.zip
+
+原有交互声音 desk.mp3 由本项目制作。
