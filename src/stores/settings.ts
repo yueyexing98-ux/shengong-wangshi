@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 import type { ApiSettings, ModelChoice, ModuleKey, ModuleProfile, SettingsState, StylePreset } from '../types'
 import { KEYS, loadJSON, saveJSON } from '../lib/storage'
+import {duetPreset} from '../story/presets'
 
-const LEGACY_BUILTIN_IDS = new Set(['builtin-duet', 'classic', 'cold', 'tender', 'anti-template', 'ensemble', 'novel', 'game'])
+const LEGACY_BUILTIN_IDS = new Set(['classic', 'cold', 'tender', 'anti-template', 'ensemble', 'novel', 'game'])
 
 function catalog(value: unknown): ModelChoice[] {
   if (!Array.isArray(value)) return []
@@ -78,7 +79,7 @@ function sanitize(raw: Partial<SettingsState> | null): SettingsState {
   const normalized = Array.isArray(merged.stylePresets)
     ? merged.stylePresets
         .filter((item): item is StylePreset => Boolean(item && typeof item === 'object' && typeof item.id === 'string' && typeof item.name === 'string'))
-        .filter((item) => !LEGACY_BUILTIN_IDS.has(item.id))
+        .filter((item) => item.id!==duetPreset.id && !LEGACY_BUILTIN_IDS.has(item.id))
         .map((item) => {
           const legacy = item as StylePreset & { content?: string }
           const entries = Array.isArray(item.entries)
@@ -104,7 +105,7 @@ function sanitize(raw: Partial<SettingsState> | null): SettingsState {
     : []
   const stylePresets: StylePreset[] = normalized.slice(0, 30)
   const storyMode = merged.storyMode === 'game' || merged.stylePresetId === 'game' ? 'game' : 'novel'
-  const stylePresetId = merged.stylePresetId===''||stylePresets.some((item) => item.id === merged.stylePresetId)
+  const stylePresetId = merged.stylePresetId===duetPreset.id||merged.stylePresetId===''||stylePresets.some((item) => item.id === merged.stylePresetId)
     ? merged.stylePresetId
     : ''
 

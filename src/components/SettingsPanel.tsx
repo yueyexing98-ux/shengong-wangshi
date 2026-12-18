@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import type { StylePresetEntry } from '../types'
-import {selectedPreset} from '../story/presets'
+import {duetPreset,selectedPreset} from '../story/presets'
 import { useGameStore } from '../stores/game'
 import { isApiReady, sanitizeCharLimits, useSettingsStore } from '../stores/settings'
 import { ModelPanel, ModuleSettings } from './ModelPanel'
@@ -87,7 +87,14 @@ export default function SettingsPanel() {
   const [minChars, setMinChars] = useState(String(settings.minChars))
   const [maxChars, setMaxChars] = useState(String(settings.maxChars))
   const activePreset = selectedPreset(settings)
+  const builtIn=activePreset===duetPreset
   const full=settings.stylePresets.length>=30
+  const copyDuet=()=>{
+    if(full)return
+    const id='custom-'+Date.now()
+    const copy={...duetPreset,id,builtin:false,name:duetPreset.name+' · 副本',entries:duetPreset.entries.map((e,i)=>({...e,id:id+'-'+i}))}
+    update({stylePresets:[...settings.stylePresets,copy],stylePresetId:id})
+  }
   const enabledCount = activePreset?.entries.filter((entry) => entry.enabled).length ?? 0
 
   const updatePresetName = (name: string) => {
@@ -126,7 +133,7 @@ export default function SettingsPanel() {
   }
 
   const removePreset = () => {
-    if (!activePreset) return
+    if (!activePreset||builtIn) return
     const next = settings.stylePresets.filter((item) => item.id !== activePreset.id)
     update({ stylePresets: next, stylePresetId: next[0]?.id ?? '' })
   }
@@ -293,22 +300,22 @@ export default function SettingsPanel() {
                   />
                 </label>
                 <button className="text-btn" onClick={addPreset} disabled={full}>新建预设</button>
-                {activePreset&&<button className="text-btn" onClick={removePreset}>删除</button>}
+                {activePreset&&!builtIn&&<button className="text-btn" onClick={removePreset}>删除</button>}
               </div>
             </div>
-            <div className="settings-preset-row" data-custom={!!activePreset}>
+            <div className="settings-preset-row" data-custom={!!activePreset&&!builtIn}>
               <select
                 aria-label="叙事预设"
                 value={settings.stylePresetId}
                 onChange={(event) => update({ stylePresetId: event.target.value })}
               >
                 <option value="">基础叙事</option>
-
+                <option value={duetPreset.id}>内置 · {duetPreset.name}</option>
                 {settings.stylePresets.map((preset) => (
                   <option key={preset.id} value={preset.id}>自定义 · {preset.name}</option>
                 ))}
               </select>
-              {activePreset&&<input
+              {activePreset&&!builtIn&&<input
                 value={activePreset.name}
                 onChange={(event) => updatePresetName(event.target.value)}
                 placeholder="预设名称"
@@ -317,7 +324,21 @@ export default function SettingsPanel() {
             </div>
 
             {full&&<p className="settings-hint">已有 30 套自定义预设。删除一套即可继续添加。</p>}
-            {activePreset ? (
+            {builtIn?(
+              <div className="duet-overview">
+                <div><b>已启用 {enabledCount} / {duetPreset.entries.length} 条</b>
+                  <button type="button" className="text-btn" disabled={full} onClick={copyDuet}>复制为自定义</button></div>
+                <p>这是《双人成行》的全年龄适配版。开篇和正文只使用已开启的条目，会增加模型输入用量。复制为自定义后可以单独编辑和开关条目。</p>
+                <details><summary>查看条目与开关</summary>
+                  <div className="preset-entry-list">
+                    {duetPreset.entries.map(entry=><details key={entry.id} className="preset-entry">
+                      <summary><span data-on={entry.enabled}>{entry.enabled?'开启':'关闭'}</span><b>{entry.name}</b></summary>
+                      <p>{entry.content}</p>
+                    </details>)}
+                  </div>
+                </details>
+              </div>
+            ):activePreset ? (
               <>
                 <div className="preset-entry-bar">
                   <span>提示词 {enabledCount}/{activePreset.entries.length}</span>
@@ -369,7 +390,10 @@ export default function SettingsPanel() {
                 </div>
               </>
             ) : (
-              <p className="settings-hint">当前使用基础叙事。可新建或载入自己的文风预设，未启用的条目不会发送给模型。</p>
+              <>
+                <p className="settings-hint">当前使用基础叙事。可新建或载入自己的文风预设，未启用的条目不会发送给模型。</p>
+                <button type="button" className="btn btn-ghost duet-use" onClick={()=>update({stylePresetId:duetPreset.id})}>使用内置预设「{duetPreset.name}」</button>
+              </>
             )}
           </div>
         </section>

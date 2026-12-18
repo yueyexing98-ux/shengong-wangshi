@@ -1013,6 +1013,15 @@ dialog.modal-backdrop::backdrop { background: transparent; }
 }
 .settings-preset-row[data-custom=false]{grid-template-columns:minmax(0,1fr)}
 .settings-preset-row :is(select,input){min-width:0;width:100%;text-overflow:ellipsis}
+.duet-overview{font:15px/1.7 var(--serif);color:var(--ink)}
+.duet-overview>div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.duet-overview>div b,.duet-overview [data-on=true]{color:var(--jade)}
+.duet-overview>div button{min-height:38px;color:var(--rubric)}
+.duet-overview p{margin:0 0 6px;overflow-wrap:anywhere}
+.duet-overview>details>summary{cursor:pointer;padding:7px 0;color:var(--rubric)}
+.duet-overview .preset-entry p{padding:7px 12px;white-space:pre-wrap;font-size:14px}
+.duet-overview .preset-entry summary{font:14px/1.6 var(--serif);min-height:40px}
+.duet-overview [data-on=false]{color:var(--muted)}
 .settings-preset-head>span{flex-shrink:0}
 
 .settings-preset-row input,

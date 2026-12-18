@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildNarrateMessages,openingMessages,narrativeResults } from '../src/ai/narrate'
+import {duetPreset,selectedPreset} from '../src/story/presets'
 const samplePreset:StylePreset={id:'my-style',name:'手记',mode:'novel',entries:[{id:'line',name:'示例',content:'STYLE_EXAMPLE',enabled:true}]}
 import { createInitialState } from '../src/engine/state'
 import { meet } from '../src/engine/chronicle'
@@ -85,11 +86,35 @@ test('基础叙事与自定义预设独立，失效的旧选择不会套用其�
     for(const build of [()=>openingMessages(input.state,settings)[0].content,()=>buildNarrateMessages(input,settings)[0].content]){
       settings.stylePresetId=samplePreset.id
       assert.match(build(),/STYLE_EXAMPLE/)
-      for(const id of ['','builtin-duet']){
+      for(const id of ['','removed-preset']){
         settings.stylePresetId=id
         assert.doesNotMatch(build(),/STYLE_EXAMPLE|【叙事预设/)
         assert.match(build(),/全年龄/)
       }
+    }
+  }
+})
+
+test('双人成行在开篇与两种正文模式中按顺序仅加载已启用的文风条目',()=>{
+  const entries=duetPreset.entries
+  assert.equal(entries.length,99)
+  assert.equal(entries.filter(e=>e.enabled).length,42)
+  assert.equal(new Set(entries.map(e=>e.id)).size,entries.length)
+  for(const e of entries){
+    assert.ok(e.content.trim()&&e.name.trim())
+    assert.doesNotMatch(e.name+'\n'+e.content,/NSFW|R18|色情|情色|性行为|性爱|性器|\{\{|\}\}/i)
+  }
+  const block='【叙事预设：双人成行】\n'+entries.filter(e=>e.enabled).map(e=>e.content.trim()).join('\n\n')
+  for(const mode of ['novel','game'] as const){
+    const settings=settingsWith(samplePreset,mode)
+    settings.stylePresetId=duetPreset.id
+    assert.equal(selectedPreset(settings),duetPreset)
+    for(const messages of [openingMessages(input.state,settings),buildNarrateMessages(input,settings)]){
+      const system=messages[0].content
+      assert.ok(system.includes(block))
+      assert.match(system,/全年龄/)
+      assert.doesNotMatch(system,/STYLE_EXAMPLE/)
+      for(const e of entries.filter(e=>!e.enabled))assert.ok(!system.includes(e.content),e.name)
     }
   }
 })

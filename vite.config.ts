@@ -35,6 +35,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           framework: ['react', 'react-dom/client', 'zustand'],
+          duet: ['./src/story/duet.json'],
           stories: ['./src/engine/data/paths.ts', './src/engine/data/motives.ts', './src/engine/data/decisions.ts',
             './src/engine/data/storms.ts', './src/engine/data/requests.ts', './src/engine/data/crises.ts',
             './src/engine/data/roleNotes.ts', './src/engine/data/creation.ts', './src/engine/data/origins.ts'],
